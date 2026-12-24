@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-// @ts-expect-error maplibre-gl module declarations missing
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import landUrl from "./geo/land.json?url";
 import bordersUrl from "./geo/borders.json?url";
@@ -76,7 +75,6 @@ const GlobeLocation = ({ locations, zoom = 2.5, linkLabel = "Get directions", ar
 
     const init = async () => {
       const [lib, worker] = await Promise.all([
-        // @ts-expect-error maplibre-gl declaration missing
         import("maplibre-gl"),
         import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
         import("maplibre-gl/dist/maplibre-gl.css"),
