@@ -179,7 +179,7 @@ function App() {
   useExternalLinksNewTab()
   useRenderProbe()
   return (
-    <ReactLenis root options={{ naiveDimensions: true }}>
+    <ReactLenis root options={{ naiveDimensions: true, syncTouch: false }}>
       <RenderErrorBoundary>
         <Suspense
           fallback={

@@ -69,25 +69,25 @@ const ContactParallaxCard = ({
     <section
       ref={sectionRef}
       aria-label="Contact section"
-      className="relative overflow-hidden h-[90svh] my-20"
+      className="relative overflow-hidden min-h-[85svh] md:h-[90svh] my-10 md:my-20 flex items-center justify-center py-12 md:py-0"
     >
-      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+      <motion.div className="absolute inset-0 transform-gpu will-change-transform" style={{ y: bgY }}>
         {videoSrc ? (
           <LazyVideo src={videoSrc} className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
         ) : (
           <Media src={imageSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
         )}
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/40 md:bg-black/30" />
       </motion.div>
 
-      <div className="relative z-10 flex items-center h-full px-8 md:px-12">
-        <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="relative z-10 flex items-center w-full px-4 md:px-12">
+        <div className="mx-auto w-full max-w-6xl px-2 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full md:w-1/2 lg:w-5/12 rounded border border-white/10 bg-white/10 backdrop-blur-xl p-6 md:p-10"
+            className="w-full md:w-1/2 lg:w-5/12 rounded border border-white/15 bg-black/50 md:bg-white/10 backdrop-blur-md md:backdrop-blur-xl p-6 md:p-10"
           >
             <h2 className="mb-6 text-2xl md:text-3xl 2xl:text-4xl font-semibold text-white">
               {title}

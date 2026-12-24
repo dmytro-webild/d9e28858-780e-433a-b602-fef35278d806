@@ -36,7 +36,7 @@ const Word = ({
   const opacity = useTransform(t, (v) => dimmed + (1 - dimmed) * v);
   const filter = useTransform(t, (v) => `blur(${blur * (1 - v)}px)`);
   return (
-    <motion.span className="inline-block indent-0" style={blur ? { opacity, filter } : { opacity }}>
+    <motion.span className="inline-block indent-0 will-change-opacity" style={blur ? { opacity, filter } : { opacity }}>
       {word}
     </motion.span>
   );
