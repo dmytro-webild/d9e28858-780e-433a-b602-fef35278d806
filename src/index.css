@@ -79,8 +79,9 @@
 }
 
 html {
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: auto;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -90,8 +91,8 @@ body {
   font-family: "Inter Tight", sans-serif;
   position: relative;
   min-height: 100vh;
-  overscroll-behavior: none;
-  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,

@@ -69,6 +69,16 @@ const HeroVideoScroll = ({
       const video = videoRef.current;
       if (!video) return;
 
+      const isMobile =
+        typeof window !== "undefined" &&
+        (window.matchMedia("(max-width: 768px)").matches ||
+          window.matchMedia("(pointer: coarse)").matches);
+
+      if (isMobile) {
+        video.play().catch(() => {});
+        return;
+      }
+
       const setupScrollTrigger = () => {
         ScrollTrigger.create({
           trigger: sectionRef.current,
@@ -142,27 +152,29 @@ const HeroVideoScroll = ({
         )}
       </AnimatePresence>
 
-      <div ref={sectionRef} className="relative h-[300vh] mb-20">
+      <div ref={sectionRef} className="relative h-svh md:h-[300vh] mb-10 md:mb-20">
         <section
           aria-label="Hero section"
-          className="sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh"
+          className="relative md:sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh"
         >
         <video
           ref={videoRef}
           src={videoSrc}
+          autoPlay
+          loop
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover transform-gpu"
         />
 
         <div
-          className="absolute inset-0 bg-black/30"
+          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30 md:bg-black/30"
           aria-hidden="true"
         />
 
         <div
-          className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
+          className="hidden md:block absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
           aria-hidden="true"
         />
 

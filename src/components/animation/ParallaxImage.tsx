@@ -41,7 +41,10 @@ const ParallaxImage = ({ src, videoSrc, alt = "", className = "", zoom = 11, dri
   const scale = drift ? 1 + drift / 100 : zoomScale;
   const y = drift ? driftY : 0;
 
-  const classes = cn("absolute inset-0 w-full h-full object-cover", className);
+  const classes = cn(
+    "absolute inset-0 w-full h-full object-cover transform-gpu will-change-transform",
+    className
+  );
 
   if (videoSrc) {
     return (
